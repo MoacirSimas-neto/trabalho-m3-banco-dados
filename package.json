@@ -1,0 +1,7 @@
+{
+  "name": "trabalho-m3-banco-dados",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Projeto acadêmico de gestão de pagamentos de condomínio — M3",
+  "main": "server.js"
+}
