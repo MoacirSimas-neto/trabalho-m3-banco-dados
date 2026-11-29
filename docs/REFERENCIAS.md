@@ -1,6 +1,12 @@
 # Referências acadêmicas
 
-Fonte: BancoDeDados_RafaelQGoncalves_2026-compacto.pdf (345 páginas), Prof. Dr. Rafael Queiroz Gonçalves. Numeração abaixo corresponde às páginas do PDF.
+Fonte: [BancoDeDados_RafaelQGoncalves_2026-compacto.pdf](material-professor/BancoDeDados_RafaelQGoncalves_2026-compacto.pdf) (345 páginas), Prof. Dr. Rafael Queiroz Gonçalves. Numeração abaixo corresponde às páginas do PDF.
+
+Enunciado: [M3_DB.docx](material-professor/M3_DB.docx).
+
+## Regra de aderência aos slides
+
+Toda implementação relacionada ao banco de dados deve seguir rigorosamente os slides do professor. Qualquer recurso não apresentado neles deve ser identificado e aprovado pelo usuário **antes** de ser implementado. A tabela abaixo é um índice de consulta, não uma lista completa do conteúdo dos slides.
 
 | Aula | Páginas de referência | Aplicação |
 |---|---|---|
@@ -19,4 +25,15 @@ Fonte: BancoDeDados_RafaelQGoncalves_2026-compacto.pdf (345 páginas), Prof. Dr.
 - A interface web e recebimento de arquivos pelo navegador são complementos de implementação, não exemplos verificados nesses slides.
 - Não é necessário implementar functions ou views próprias para cumprir o enunciado.
 
-Os PDFs e DOCX originais não foram incluídos neste commit; mantenha-os disponíveis localmente para consulta.
+## Recursos fora dos slides
+
+Registrar aqui antes de implementar. Os itens listados em outros documentos (como o tipo MEDIUMBLOB proposto em MODELO_DADOS.md) também precisam ser conferidos nos slides.
+
+| Recurso | Motivo | Situação |
+|---|---|---|
+| Interface web | Escolha para o RNF02 | Aguardando aprovação |
+| Recebimento de arquivos pelo navegador | Envio do comprovante PDF | Aguardando aprovação |
+
+## Arquivos originais
+
+Os originais estão em `docs/material-professor/` e não devem ser modificados.
