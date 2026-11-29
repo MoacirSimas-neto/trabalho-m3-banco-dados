@@ -6,11 +6,12 @@ Projeto acadêmico de gestão de pagamentos de mensalidades de condomínio, base
 
 Cadastrar, listar e excluir pagadores, unidades e pagamentos; armazenar comprovantes PDF no MySQL e permitir sua recuperação e visualização pelo código do pagamento.
 
-## Tecnologias planejadas
+## Tecnologias
 
-- MySQL e MySQL Workbench
-- Node.js + Express, com SQL direto pelo driver `mysql`, conforme Aula 16
-- HTML, CSS e JavaScript
+- MySQL 8.4 e MySQL Workbench
+- Node.js + Express, com SQL direto, na abordagem da Aula 16. Driver `mysql2`, pois o `mysql` não suporta a autenticação padrão do MySQL 8.4 (ver [referências](docs/REFERENCIAS.md))
+- Interface web em HTML, CSS e JavaScript
+- Multer, para receber o PDF pelo navegador
 - Git e GitHub
 
 Sem ORM. Execução local. Nenhum serviço externo é necessário.
@@ -31,12 +32,20 @@ Sem ORM. Execução local. Nenhum serviço externo é necessário.
 
 - [Requisitos e critérios de aceite](docs/REQUISITOS.md)
 - [Referências do professor](docs/REFERENCIAS.md)
-- [Modelo de dados proposto](docs/MODELO_DADOS.md)
+- [Modelo de dados](docs/MODELO_DADOS.md)
+- [Scripts do banco e ordem de execução](database/README.md)
+- [Testes e resultados](tests/README.md)
 - [Roadmap](ROADMAP.md)
 - [Instruções de desenvolvimento e IA](AGENTS.md)
 
 ## Status
 
-Fundação do repositório organizada. O banco e a aplicação ainda não estão implementados. Instruções completas de instalação e execução serão adicionadas após os testes.
+| Parte | Situação |
+|---|---|
+| Banco de dados | Implementado em `database/` e testado no MySQL 8.4.9 pelo cliente `mysql`. Aprovado na revisão; validação no Workbench pendente |
+| Backend | Não implementado |
+| Interface web | Não implementada |
+
+Para criar o banco, siga [database/README.md](database/README.md). Instruções de instalação e execução da aplicação serão adicionadas quando ela existir.
 
 Não utilize comprovantes, documentos ou credenciais reais nos testes.

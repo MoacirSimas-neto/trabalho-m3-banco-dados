@@ -6,17 +6,19 @@ Meta de estudo e desenvolvimento: concluir até 28/11/2026, com 29/11 como reser
 - [x] Criar repositório privado.
 - [x] Organizar estrutura e documentação.
 - [x] Registrar proposta de modelagem.
-- [ ] Revisar modelo e preparar DDL (pode passar para 25/11).
+- [x] Revisar modelo e preparar DDL (feito em 29/11).
 
-## 25/11 — Banco de dados
-- [ ] Criar schema e relacionamentos.
-- [ ] Implementar seis procedures de inserção/exclusão.
-- [ ] Criar trigger BEFORE INSERT para data de registro.
-- [ ] Criar consultas de listagem e dados fictícios.
+## 25/11 — Banco de dados (feito e revisado em 29/11; falta o Workbench)
+- [x] Criar schema e relacionamentos.
+- [x] Implementar seis procedures de inserção/exclusão.
+- [x] Criar trigger BEFORE INSERT para data de registro.
+- [x] Criar consultas de listagem e dados fictícios.
+- [x] Validar scripts pelo cliente `mysql` em instância temporária (MySQL 8.4.9).
 - [ ] Validar scripts no MySQL Workbench.
 
 ## 26/11 — Backend
-- [ ] Configurar Node.js, Express e driver MySQL.
+- [ ] Configurar Node.js, Express, `mysql2` e Multer.
+- [ ] Validar as entradas no backend (ver `docs/REFERENCIAS.md`).
 - [ ] Implementar conexão local e consultas parametrizadas.
 - [ ] Implementar rotas de listagem, cadastro e exclusão (CALL).
 - [ ] Receber PDF, armazenar como BLOB e recuperá-lo pelo código.

@@ -11,7 +11,7 @@ Trabalho M3 de Banco de Dados. Leia README.md, docs/REQUISITOS.md, docs/REFERENC
 - Em conflito entre enunciado e slides, apresentar o conflito ao usuário antes de implementar.
 
 ## Regras
-- Use somente MySQL, Node.js, Express, HTML, CSS e JavaScript simples; driver mysql conforme Aula 16, salvo decisão justificada e aprovada pelo usuário.
+- Use somente MySQL, Node.js, Express, HTML, CSS e JavaScript simples; driver mysql2 no lugar do mysql da Aula 16 (incompatível com a autenticação padrão do MySQL 8.4), mantendo a abordagem e a sintaxe dos slides sempre que possível. Outras trocas exigem decisão justificada e aprovada pelo usuário.
 - Não use ORM, React, TypeScript, Docker, hospedagem ou serviços externos sem autorização.
 - Toda inserção e exclusão nas três entidades deve passar por stored procedures via CALL, inclusive dados de teste.
 - Data de registro de pagamento deve ser definida por trigger BEFORE INSERT, não pela aplicação.
@@ -25,5 +25,10 @@ Trabalho M3 de Banco de Dados. Leia README.md, docs/REQUISITOS.md, docs/REFERENC
 - Trabalhar apenas na etapa autorizada; atualizar documentação e checklist após verificação. Não declarar teste executado se não foi executado.
 - Explique a lógica de cada mudança ao estudante e proponha testes reproduzíveis.
 
-## Estado inicial
-Somente fundação. Não iniciar implementação de funcionalidades até autorização explícita da próxima etapa.
+## Estado atual
+- Fundação concluída.
+- Banco de dados implementado em `database/`, testado em instância temporária do MySQL 8.4.9 e aprovado na revisão do usuário. Validação no MySQL Workbench pendente.
+- Preservar a estrutura atual das tabelas, procedures, trigger e consultas. Validações adicionais de entrada ficam no backend.
+- Backend e frontend não implementados. Não iniciar a próxima etapa sem autorização explícita.
+- Autorizado para a próxima etapa: interface web (HTML, CSS, JavaScript), Express, Multer (receber PDF pelo navegador) e `mysql2`. Instalar dependências somente quando a etapa for iniciada.
+- Não alterar a autenticação do serviço MySQL local nem modificar bancos existentes.

@@ -1,0 +1,3 @@
+# O PDF ficticio dentro de inserts.sql depende de quebras de linha LF
+# e de espacos no fim das linhas da tabela xref.
+database/inserts.sql text eol=lf -whitespace
