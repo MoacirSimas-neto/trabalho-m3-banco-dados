@@ -58,9 +58,48 @@ Resultados em [docs/REFERENCIAS.md](../docs/REFERENCIAS.md), seção "Achados da
 
 `validar.sql` usa `CASE WHEN` (Aula 3, p. 116–117) somente para exibir `OK` ou `FALHOU`. Depois da revisão final, `validar.sql` e `schema.sql` receberam apenas comentários.
 
+## Backend — executado em 29/11/2026
+
+**Ambiente:** Node.js 24.19.0 e MySQL 8.4.9 temporário em `127.0.0.1`, porta própria; aplicação conectada com usuário `caching_sha2_password` que tinha apenas `SELECT` e `EXECUTE`. O serviço `MySQL84` não foi acessado.
+
+**Como repetir:** use um **banco de teste** com os scripts de `database/` executados, preencha o `.env` e rode `npm test` (porta 3999, ou `TEST_PORT`). Os testes excluem o que criam, mas os códigos automáticos avançam. O teste da data do trigger supõe MySQL e Node.js no mesmo fuso.
+
+`npm test`: **13 testes, 13 aprovados**, em duas execuções seguidas no mesmo banco.
+
+| Teste | O que foi conferido | Resultado |
+|---|---|---|
+| Listagens | `GET` das três entidades | OK |
+| Pagador | Cadastro; texto com `DROP TABLE` gravado como texto | OK |
+| Unidade | Número padronizado; duplicidade 409 | OK |
+| Entradas inválidas | Textos, tamanhos, formato de e-mail, JSON quebrado, códigos, datas, mês, ano, referências inexistentes: 400, nada gravado | OK |
+| PDF e formulário | Sem arquivo, tipo errado, conteúdo falso, truncado, vazio, 16.777.216 bytes (413), campo errado, dois arquivos, JSON | OK |
+| Pagamento | PDF binário > 64 KB; sem bytes na listagem; nome do pagador; ordem por ano e mês; `data_registro` do trigger, ignorando a enviada | OK |
+| Comprovante | Visualizar e baixar; cabeçalhos; SHA-256 igual; 404 e 400 | OK |
+| Tamanho máximo | 16.777.215 bytes (marcas de PDF e zeros) gravados e recuperados idênticos | OK |
+| Exclusões | 409 com vínculo; 200; 404 depois; códigos inválidos 400 | OK |
+| Acesso local | `Host` ou `Origin` externos: 403 | OK |
+| Registro do servidor | Nenhum erro interno | OK |
+| Perda de conexão ociosa | Intermediário local derruba a conexão: código do erro, saída 1, sem credenciais, SQL ou rastreamento | OK |
+| Perda de conexão em consulta | Resposta 503 e o mesmo encerramento | OK |
+
+Os dois testes de perda de conexão usam a porta `TEST_PORT` + 1 (4000 por padrão).
+
+Verificações avulsas:
+
+| Verificação | Resultado |
+|---|---|
+| Log geral do MySQL, conexões da aplicação nos dois `npm test` | Somente `SELECT` (56) e `CALL` (46), com as seis procedures |
+| `INSERT`, `DELETE` e `UPDATE` diretos com o usuário da aplicação | Erro 1142 (negado) |
+| Envio com `curl` de PDF de 90.834 bytes e download | Arquivo idêntico; SHA-256 `e4014f0c66d49a340bfbf69e97c9c62b67b8ab7842e2471a5c93a7eae51760f4` |
+| PDF baixado no leitor do Windows e no `pdftotext` | 1 página renderizada e texto extraído |
+| Endereço de escuta | Somente `127.0.0.1` |
+| Porta ocupada | `EADDRINUSE`, encerra com código 1 |
+| Senha errada / MySQL desligado | `ER_ACCESS_DENIED_ERROR` / `ECONNREFUSED`, encerra com código 1, sem exibir a senha |
+| `KILL` da conexão e MySQL desligado com a aplicação no ar | Mostra `Conexão com o MySQL perdida: PROTOCOL_CONNECTION_LOST`, sem rastreamento, e encerra com código 1 |
+| `npm audit` | 0 vulnerabilidades na data |
+
 ## Pendente
 
 - [ ] Executar no MySQL Workbench (os testes acima usaram instância temporária e cliente `mysql`).
-- [ ] Inserir e baixar um PDF binário fictício pelo Node.js.
-- [ ] Rejeitar arquivo que não seja PDF (backend).
+- [ ] Executar a aplicação com o MySQL do estudante.
 - [ ] Testar telas (frontend).

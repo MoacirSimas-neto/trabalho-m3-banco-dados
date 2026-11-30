@@ -16,13 +16,15 @@ Meta de estudo e desenvolvimento: concluir até 28/11/2026, com 29/11 como reser
 - [x] Validar scripts pelo cliente `mysql` em instância temporária (MySQL 8.4.9).
 - [ ] Validar scripts no MySQL Workbench.
 
-## 26/11 — Backend
-- [ ] Configurar Node.js, Express, `mysql2` e Multer.
-- [ ] Validar as entradas no backend (ver `docs/REFERENCIAS.md`).
-- [ ] Implementar conexão local e consultas parametrizadas.
-- [ ] Implementar rotas de listagem, cadastro e exclusão (CALL).
-- [ ] Receber PDF, armazenar como BLOB e recuperá-lo pelo código.
-- [ ] Testar erros e chaves estrangeiras.
+## 26/11 — Backend (feito e revisado em 29/11; falta o MySQL do estudante)
+- [x] Configurar Node.js, Express, `mysql2` e Multer.
+- [x] Validar as entradas no backend (ver `docs/REFERENCIAS.md`).
+- [x] Implementar conexão local e consultas parametrizadas.
+- [x] Implementar rotas de listagem, cadastro e exclusão (CALL).
+- [x] Receber PDF, armazenar como BLOB e recuperá-lo pelo código.
+- [x] Testar erros e chaves estrangeiras (instância temporária do MySQL 8.4.9).
+- [x] Validar o formato do e-mail e tratar a perda de conexão com o MySQL.
+- [ ] Executar a aplicação com o MySQL do estudante.
 
 ## 27/11 — Frontend
 - [ ] Criar telas de pagadores, unidades e pagamentos.

@@ -43,9 +43,65 @@ Sem ORM. Execução local. Nenhum serviço externo é necessário.
 | Parte | Situação |
 |---|---|
 | Banco de dados | Implementado em `database/` e testado no MySQL 8.4.9 pelo cliente `mysql`. Aprovado na revisão; validação no Workbench pendente |
-| Backend | Não implementado |
+| Backend | Implementado, revisado e testado em instância temporária do MySQL 8.4.9 |
 | Interface web | Não implementada |
 
-Para criar o banco, siga [database/README.md](database/README.md). Instruções de instalação e execução da aplicação serão adicionadas quando ela existir.
+## Como executar
+
+Requisitos: MySQL 8.4 e Node.js 24 (testado com 24.19.0 e npm 11.17.0).
+
+1. Crie o banco seguindo [database/README.md](database/README.md). Leia o aviso sobre banco já existente.
+2. Instale as dependências: `npm install`.
+3. Copie `.env.example` para `.env` e preencha `DB_USER` e `DB_PASSWORD`. Se a senha tiver `#`, coloque-a entre aspas. O `.env` não é versionado.
+4. Inicie: `npm start`. A aplicação atende somente em `http://127.0.0.1:3000`. Ela está pronta quando aparecer `Conexão com o MySQL estabelecida.`
+
+Se a conexão com o MySQL cair, a aplicação mostra `Conexão com o MySQL perdida` e encerra; inicie-a novamente.
+
+### Usuário restrito (opcional)
+
+Em vez do `root`, crie no MySQL um usuário que só consulta e executa as procedures (Aula 10 e p. 274). Troque a senha:
+
+```sql
+CREATE USER 'm3app'@'localhost' IDENTIFIED BY 'sua_senha';
+GRANT SELECT, EXECUTE ON trabalho_m3.* TO 'm3app'@'localhost';
+```
+
+## Rotas
+
+| Método e rota | Entrada | Sucesso |
+|---|---|---|
+| `GET /pagadores` | — | 200, lista |
+| `POST /pagadores` | JSON: `nome_completo`, `email` (`nome@dominio.algo`), `documento`, `telefone` | 201 |
+| `DELETE /pagadores/:id` | código | 200 |
+| `GET /unidades` | — | 200, lista |
+| `POST /unidades` | JSON: `numero`, `localizacao` | 201, devolve o número padronizado |
+| `DELETE /unidades/:numero` | número | 200 |
+| `GET /pagamentos` | — | 200, lista ordenada por ano e mês; `comprovante` é o endereço do PDF |
+| `POST /pagamentos` | `multipart/form-data`: `id_pagador`, `id_unidade`, `data_pagamento` (AAAA-MM-DD), `ano_referencia`, `mes_referencia` e o arquivo `comprovante` | 201 |
+| `DELETE /pagamentos/:id` | código | 200 |
+| `GET /pagamentos/:id/comprovante` | código; `?download=1` para baixar | 200, `application/pdf` |
+
+Erros vêm em JSON, no formato `{"erro": "mensagem"}`:
+
+| Código | Situação |
+|---|---|
+| 400 | Campo inválido, formulário errado, pagador ou unidade inexistente em um pagamento |
+| 403 | Requisição que não vem da aplicação local |
+| 404 | Registro não encontrado |
+| 409 | Registro duplicado ou exclusão de registro com pagamentos vinculados |
+| 413 | PDF acima de 16.777.215 bytes (ou JSON grande demais) |
+| 415 | Arquivo que não é PDF |
+| 500 | Erro interno |
+| 503 | Conexão com o banco perdida durante a requisição; a aplicação encerra |
+
+Exemplos no PowerShell, com a aplicação em execução:
+
+```powershell
+curl.exe http://127.0.0.1:3000/pagamentos
+curl.exe -o comprovante.pdf "http://127.0.0.1:3000/pagamentos/1/comprovante?download=1"
+curl.exe -X POST http://127.0.0.1:3000/pagamentos -F id_pagador=1 -F id_unidade=101 -F data_pagamento=2026-04-05 -F ano_referencia=2026 -F mes_referencia=4 -F "comprovante=@comprovante.pdf;type=application/pdf"
+```
+
+Testes: ver [tests/README.md](tests/README.md).
 
 Não utilize comprovantes, documentos ou credenciais reais nos testes.

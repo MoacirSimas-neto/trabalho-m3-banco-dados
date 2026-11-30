@@ -38,7 +38,34 @@ Registrar aqui antes de implementar. Os itens listados em outros documentos tamb
 | Multer | Envio do PDF pelo navegador | Aprovado em 29/11/2026, exclusivamente para a próxima etapa |
 | `mysql2` | `mysql` não suporta a autenticação do MySQL 8.4 | Aprovado em 29/11/2026 por compatibilidade com o MySQL 8.4 |
 
-Nenhuma dessas bibliotecas foi instalada.
+Instaladas na Etapa 03: `express` 5.3.0, `multer` 2.5.0 e `mysql2` 3.24.6.
+
+| Recurso do backend | Motivo | Situação |
+|---|---|---|
+| `dateStrings: true` na conexão | Evita que datas mudem de dia por fuso | Aprovado em 29/11/2026 |
+| `.env` com `node --env-file-if-exists` | Credenciais fora do código, sem outra biblioteca | Aprovado em 29/11/2026 |
+| Conferência de `Host` e `Origin` | Impede envio de dados por páginas de outros sites | Aprovado em 29/11/2026 |
+| `node:test` (com `fetch`, `FormData`, `child_process`) e usuário restrito em MySQL temporário | Testes automatizados | Aprovado em 29/11/2026 |
+| `affectedRows` no retorno do `CALL` | Responder 404 ao excluir registro inexistente, sem SQL extra | Aprovado em 29/11/2026, após a implementação, na revisão independente do código |
+| `err.errno` e `err.code` | Traduzir erros do MySQL (1062, 1451, 1452) | Aprovado em 29/11/2026, após a implementação, na revisão independente do código |
+| `con.on('error')` e `err.fatal` | Tratar a perda de conexão, mantendo a conexão única | Aprovado em 29/11/2026: registrar o código, responder 503 e encerrar |
+| Formato de e-mail por expressão regular | Recusar e-mail sem `nome@dominio.algo` | Solicitado pelo usuário em 29/11/2026 |
+| `node:net` nos testes | Intermediário local que derruba a conexão de propósito | Aprovado em 29/11/2026 |
+
+## Backend e Aula 16
+
+| Conteúdo dos slides | Página | Uso no projeto |
+|---|---|---|
+| `require`, `createConnection`, `con.connect` | 315 | `database.js` |
+| `con.query(sql, parametros, function)` com `?` | 315 | Todas as rotas com entrada do usuário |
+| Leitura de BLOB como `Buffer` | 316 | `GET /pagamentos/:id/comprovante` |
+| Escrita de `Buffer` no BLOB | 317 | `POST /pagamentos`, com `CALL` no lugar do `INSERT` |
+
+Adaptações: `mysql2` no lugar de `mysql`; credenciais por variáveis de ambiente no lugar de valores no código; erro tratado e respondido por HTTP no lugar de `throw`; o arquivo vai na resposta em vez de ser salvo com `fs.writeFile`; a conexão fica aberta enquanto o servidor roda, sem `connection.end()` a cada consulta.
+
+Validações aplicadas no backend: campos obrigatórios e sem texto vazio; limites das colunas; códigos e ano inteiros positivos; mês 1–12; data real `AAAA-MM-DD`; número de unidade sem espaços nas pontas e em maiúsculas; PDF por tipo informado, início `%PDF-`, marca `%%EOF` no fim e até 16.777.215 bytes; e-mail no formato `nome@dominio.algo`, sem espaços (não confirma que o endereço existe). Não há interpretação completa do PDF.
+
+Perda de conexão: a aplicação registra somente o código do erro, sem credenciais nem rastreamento, responde 503 à requisição em andamento e encerra com código 1. A conexão continua única, como na Aula 16; não há reconexão automática.
 
 ### Recursos complementares dos testes
 
@@ -77,20 +104,20 @@ Opções do cliente (`--force`, `--binary-as-hex`) são de ferramenta de teste, 
 
 ## Matriz de rastreabilidade
 
-"Banco OK" significa testado conforme [tests/README.md](../tests/README.md). Backend e interface não foram implementados.
+"Banco OK" e "API OK" significam testado conforme [tests/README.md](../tests/README.md). A interface não foi implementada.
 
 | Requisito | Arquivo | Conteúdo do professor | Aula, página | Implementação | Testes |
 |---|---|---|---|---|---|
-| RF1 manter pagamentos | `schema.sql`, `procedures.sql`, `consultas.sql` | DDL, procedures, SELECT | 3, p. 94–105; 13, p. 264 | Banco concluído; interface pendente | Banco OK |
-| RF2 manter pagadores | mesmos | mesmos | mesmos | Banco concluído; interface pendente | Banco OK |
-| RF3 manter unidades | mesmos | mesmos | mesmos | Banco concluído; interface pendente | Banco OK |
-| RF4 baixar comprovante | `consultas.sql` | Leitura de BLOB | 16, p. 316 | Parcial: consulta pronta; download pendente | Exportação pelo cliente OK |
-| RF5 listagem ordenada | `consultas.sql` | JOIN, ORDER BY | 9, p. 219, 221 | Consulta concluída; interface pendente | Banco OK |
+| RF1 manter pagamentos | `schema.sql`, `procedures.sql`, `consultas.sql`, `server.js` | DDL, procedures, SELECT | 3, p. 94–105; 13, p. 264 | Banco e API; interface pendente | Banco OK, API OK |
+| RF2 manter pagadores | mesmos | mesmos | mesmos | Banco e API; interface pendente | Banco OK, API OK |
+| RF3 manter unidades | mesmos | mesmos | mesmos | Banco e API; interface pendente | Banco OK, API OK |
+| RF4 baixar comprovante | `consultas.sql`, `server.js` | Leitura de BLOB | 16, p. 316 | API concluída; interface pendente | API OK |
+| RF5 listagem ordenada | `consultas.sql`, `server.js` | JOIN, ORDER BY | 9, p. 219, 221 | Consulta e API; interface pendente | Banco OK, API OK |
 | RNF01 MySQL | `database/` | MySQL | 3, p. 94 | Concluído | OK em 8.4.9 |
 | RNF02 interface | `public/` | — | — | Pendente | Não executados |
-| RNF03 Node.js | `server.js`, `database.js` | Driver `mysql` (será usado `mysql2`) | 16, p. 315 | Pendente | Não executados |
-| RNF04 sem ORM | scripts SQL | SQL direto | 16, p. 315 | Atendido no banco | Inspeção |
-| RNF05 procedures | `procedures.sql`, `inserts.sql` | Procedures e CALL | 13, p. 264–269 | Banco concluído; backend deve usar CALL | Banco OK |
+| RNF03 Node.js | `server.js`, `database.js` | Conexão Node.js (com `mysql2`) | 16, p. 315 | Concluído no backend | API OK |
+| RNF04 sem ORM | `server.js`, scripts SQL | SQL direto | 16, p. 315 | Atendido | Inspeção |
+| RNF05 procedures | `procedures.sql`, `inserts.sql`, `server.js` | Procedures e CALL | 13, p. 264–269 | Concluído | Log do MySQL e usuário sem INSERT/DELETE |
 | RNF06 trigger | `triggers.sql` | Trigger BEFORE INSERT | 14, p. 292 | Concluído | OK |
 | RN01 dados do pagamento | `schema.sql` | Modelo ER, DDL, BLOB | 2, p. 38–55; 3, p. 101 | Concluído | OK |
 | RN02 dados do pagador | `schema.sql` | DDL | 3, p. 94 | Concluído | OK |
@@ -102,7 +129,7 @@ Opções do cliente (`--force`, `--binary-as-hex`) são de ferramenta de teste, 
 - P. 315: um exemplo concatena valor no SQL. Usar a forma com `?` do mesmo slide.
 - P. 317: grava com `INSERT` direto e usa `imageBuffer` sem defini-lo. Usar `CALL` e o Buffer do arquivo recebido.
 - P. 315–317: usam o pacote `mysql`. Trocar por `mysql2` (ver incompatibilidade acima), mantendo `createConnection` e `query` com `?` como nos slides.
-- P. 274 (usuário com `GRANT EXECUTE`): sugestão para o backend, ainda não implementada.
+- P. 274 (usuário com `GRANT EXECUTE`): descrito no README como opção; testado apenas na instância temporária.
 
 ## Achados da revisão dos parâmetros (para o backend)
 
