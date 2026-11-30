@@ -30,6 +30,8 @@ Trabalho M3 de Banco de Dados. Leia README.md, docs/REQUISITOS.md, docs/REFERENC
 - Banco de dados implementado em `database/`, testado em instância temporária do MySQL 8.4.9 e aprovado na revisão do usuário. Validação no MySQL Workbench pendente.
 - Preservar a estrutura atual das tabelas, procedures, trigger e consultas. Validações adicionais de entrada ficam no backend.
 - Backend implementado (`server.js`, `database.js`) com Express, Multer e `mysql2`, testado em instância temporária e aprovado na revisão do código.
-- Frontend não implementado. Interface web (HTML, CSS, JavaScript) aprovada, mas não iniciar sem autorização explícita.
+- Interface web implementada em `public/` (HTML, CSS, JavaScript, Fetch), servida com `express.static`, aprovada na revisão do usuário. Roteiro do teste de navegador não versionado (ver `tests/README.md`).
+- Etapa 05 não iniciada: aguardar autorização.
+- Se a porta 3000 estiver ocupada, usar `PORT=3001` no `.env`; não encerrar processos de outros projetos.
 - Recursos fora dos slides e sua situação: ver `docs/REFERENCIAS.md`.
 - Não alterar a autenticação do serviço MySQL local nem modificar bancos existentes.

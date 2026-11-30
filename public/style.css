@@ -1,0 +1,83 @@
+:root {
+  --texto: #1f2933;
+  --suave: #5f6c7b;
+  --borda: #d5dbe1;
+  --fundo: #f4f6f8;
+  --destaque: #24507a;
+  --erro: #8f2323;
+  --sucesso: #1f5f3a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+header, main { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
+h1 { margin: 1.5rem 0 0; font-size: 1.6rem; }
+header p, .nota { margin: 0 0 1rem; color: var(--suave); }
+h3 { margin: 0 0 0.75rem; font-size: 1.05rem; }
+
+nav { display: flex; gap: 0.5rem; border-bottom: 2px solid var(--borda); padding-bottom: 0.75rem; }
+
+button {
+  padding: 0.5rem 1.1rem;
+  font: inherit;
+  color: #fff;
+  background: var(--destaque);
+  border: 1px solid var(--destaque);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.6; cursor: wait; }
+nav button { color: var(--destaque); background: #fff; }
+nav button[aria-current="page"] { color: #fff; background: var(--destaque); }
+button.excluir { background: var(--erro); border-color: var(--erro); }
+:focus-visible { outline: 3px solid #e0a030; outline-offset: 2px; }
+
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.75rem 1rem;
+  align-items: end;
+  margin: 0 0 1.5rem;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+}
+
+form h3, .resultado { grid-column: 1 / -1; margin: 0; }
+form button { justify-self: start; }
+label { display: grid; gap: 0.25rem; font-weight: 600; font-size: 0.9rem; }
+
+input, select {
+  width: 100%;
+  padding: 0.45rem;
+  font: inherit;
+  font-weight: 400;
+  border: 1px solid #aab4be;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.resultado a { margin-right: 1.25rem; }
+a { color: var(--destaque); }
+
+.tabela { overflow-x: auto; margin-bottom: 1.5rem; background: #fff; border: 1px solid var(--borda); border-radius: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--borda); }
+td { overflow-wrap: break-word; }
+th { background: #e9eef3; white-space: nowrap; }
+td a { margin-right: 0.75rem; white-space: nowrap; }
+
+.mensagem { padding: 0.6rem 1rem; border-left: 4px solid; border-radius: 4px; background: #fff; }
+.mensagem:empty { display: none; }
+.mensagem.sucesso { color: var(--sucesso); }
+.mensagem.erro { color: var(--erro); }

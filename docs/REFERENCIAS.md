@@ -67,6 +67,10 @@ Validações aplicadas no backend: campos obrigatórios e sem texto vazio; limit
 
 Perda de conexão: a aplicação registra somente o código do erro, sem credenciais nem rastreamento, responde 503 à requisição em andamento e encerra com código 1. A conexão continua única, como na Aula 16; não há reconexão automática.
 
+### Interface web
+
+Autorizados em 29/11/2026: HTML, CSS, JavaScript puro, Fetch API, `FormData` e `express.static`, sem novas dependências. Os slides não tratam da interface. Dentro do JavaScript do navegador são usados `window.confirm` (confirmação das exclusões) e `URL.createObjectURL` (comprovante consultado pelo código). A interface não acessa o banco: usa somente as rotas.
+
 ### Recursos complementares dos testes
 
 - `CASE WHEN`: usado somente em `tests/validar.sql`, para exibir `OK` ou `FALHOU`. Não faz parte dos scripts do banco. Aparece nos slides (Aula 3, p. 116–117).
@@ -104,17 +108,17 @@ Opções do cliente (`--force`, `--binary-as-hex`) são de ferramenta de teste, 
 
 ## Matriz de rastreabilidade
 
-"Banco OK" e "API OK" significam testado conforme [tests/README.md](../tests/README.md). A interface não foi implementada.
+"Banco OK", "API OK" e "Tela OK" significam testado conforme [tests/README.md](../tests/README.md).
 
 | Requisito | Arquivo | Conteúdo do professor | Aula, página | Implementação | Testes |
 |---|---|---|---|---|---|
-| RF1 manter pagamentos | `schema.sql`, `procedures.sql`, `consultas.sql`, `server.js` | DDL, procedures, SELECT | 3, p. 94–105; 13, p. 264 | Banco e API; interface pendente | Banco OK, API OK |
-| RF2 manter pagadores | mesmos | mesmos | mesmos | Banco e API; interface pendente | Banco OK, API OK |
-| RF3 manter unidades | mesmos | mesmos | mesmos | Banco e API; interface pendente | Banco OK, API OK |
-| RF4 baixar comprovante | `consultas.sql`, `server.js` | Leitura de BLOB | 16, p. 316 | API concluída; interface pendente | API OK |
-| RF5 listagem ordenada | `consultas.sql`, `server.js` | JOIN, ORDER BY | 9, p. 219, 221 | Consulta e API; interface pendente | Banco OK, API OK |
+| RF1 manter pagamentos | `schema.sql`, `procedures.sql`, `consultas.sql`, `server.js`, `public/` | DDL, procedures, SELECT | 3, p. 94–105; 13, p. 264 | Banco, API e interface | Banco OK, API OK, Tela OK |
+| RF2 manter pagadores | mesmos | mesmos | mesmos | Banco, API e interface | Banco OK, API OK, Tela OK |
+| RF3 manter unidades | mesmos | mesmos | mesmos | Banco, API e interface | Banco OK, API OK, Tela OK |
+| RF4 baixar comprovante | `consultas.sql`, `server.js`, `public/` | Leitura de BLOB | 16, p. 316 | API e interface | API OK, Tela OK |
+| RF5 listagem ordenada | `consultas.sql`, `server.js`, `public/` | JOIN, ORDER BY | 9, p. 219, 221 | Consulta, API e interface | Banco OK, API OK, Tela OK |
 | RNF01 MySQL | `database/` | MySQL | 3, p. 94 | Concluído | OK em 8.4.9 |
-| RNF02 interface | `public/` | — | — | Pendente | Não executados |
+| RNF02 interface | `public/` | — | — | Interface web | Tela OK no Edge |
 | RNF03 Node.js | `server.js`, `database.js` | Conexão Node.js (com `mysql2`) | 16, p. 315 | Concluído no backend | API OK |
 | RNF04 sem ORM | `server.js`, scripts SQL | SQL direto | 16, p. 315 | Atendido | Inspeção |
 | RNF05 procedures | `procedures.sql`, `inserts.sql`, `server.js` | Procedures e CALL | 13, p. 264–269 | Concluído | Log do MySQL e usuário sem INSERT/DELETE |
@@ -122,7 +126,7 @@ Opções do cliente (`--force`, `--binary-as-hex`) são de ferramenta de teste, 
 | RN01 dados do pagamento | `schema.sql` | Modelo ER, DDL, BLOB | 2, p. 38–55; 3, p. 101 | Concluído | OK |
 | RN02 dados do pagador | `schema.sql` | DDL | 3, p. 94 | Concluído | OK |
 | RN03 dados da unidade | `schema.sql` | DDL | 3, p. 94 | Concluído | OK |
-| RN04 inserir, listar, excluir | `procedures.sql`, `consultas.sql` | Procedures, SELECT | 13, p. 264; 3, p. 105 | Banco concluído; interface pendente | Banco OK |
+| RN04 inserir, listar, excluir | `procedures.sql`, `consultas.sql` | Procedures, SELECT | 13, p. 264; 3, p. 105 | Banco, API e interface | Banco OK, API OK, Tela OK |
 
 ## Pontos de atenção nos slides (para o backend)
 

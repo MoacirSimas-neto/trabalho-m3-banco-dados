@@ -98,8 +98,36 @@ Verificações avulsas:
 | `KILL` da conexão e MySQL desligado com a aplicação no ar | Mostra `Conexão com o MySQL perdida: PROTOCOL_CONNECTION_LOST`, sem rastreamento, e encerra com código 1 |
 | `npm audit` | 0 vulnerabilidades na data |
 
+## Interface web — executado em 29/11/2026
+
+**Ambiente:** Microsoft Edge 158 sem janela (`--headless`), comandado por um roteiro temporário pelo protocolo de depuração do navegador (não versionado); aplicação em porta própria, MySQL 8.4.9 temporário e usuário com apenas `SELECT` e `EXECUTE`. Banco carregado com `inserts.sql`.
+
+`npm test`: **14 testes, 14 aprovados** (os 13 do backend e um que confere a entrega dos arquivos da interface).
+
+Roteiro no navegador: **44 verificações, 44 aprovadas**.
+
+| Área | O que foi conferido | Resultado |
+|---|---|---|
+| Pagadores | Campo obrigatório, e-mail inválido, cadastro, listagem com código, exclusão | OK |
+| Texto com HTML | Exibido como texto, sem criar elementos nem executar código | OK |
+| Unidades | Cadastro com número padronizado, duplicidade, listagem, exclusão pelo número | OK |
+| Pagamentos | Seleções, arquivo que não é PDF, PDF acima do limite, dois cadastros, exclusão, código inexistente | OK |
+| Listagem RF5 | Oito colunas, nome do pagador, ordem por ano e mês igual à da API | OK |
+| Comprovante | Visualizar e baixar pela lista e pelo código (SHA-256 igual); código inexistente | OK |
+| Integridade referencial | Mensagem ao excluir pagador ou unidade com pagamentos | OK |
+| Confirmação | Cancelar não envia a exclusão | OK |
+| Servidor parado | Mensagem na tela | OK |
+| Layout | Sem rolagem lateral da página em 1366 e 1920 pixels | OK |
+| Console | Nenhum erro de JavaScript | OK |
+
+**Limitação:** o roteiro de navegador e as capturas de tela eram temporários e foram apagados. O teste de navegador **não pode ser reproduzido a partir do repositório**; `npm test` confere somente a entrega dos arquivos da interface, não o comportamento das telas. O Playwright não foi usado porque o Chrome não está instalado.
+
+As capturas de tela foram conferidas visualmente, inclusive o PDF aberto pelo leitor do Edge. Uma quebra de linha no ano da tabela foi corrigida e o roteiro executado de novo.
+
+Conferência manual sugerida: seguir "Como usar" no [README](../README.md) e comparar cada ação com a tabela acima.
+
 ## Pendente
 
 - [ ] Executar no MySQL Workbench (os testes acima usaram instância temporária e cliente `mysql`).
 - [ ] Executar a aplicação com o MySQL do estudante.
-- [ ] Testar telas (frontend).
+- [ ] Conferir a interface manualmente e em outro navegador.

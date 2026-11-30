@@ -26,11 +26,12 @@ Meta de estudo e desenvolvimento: concluir até 28/11/2026, com 29/11 como reser
 - [x] Validar o formato do e-mail e tratar a perda de conexão com o MySQL.
 - [ ] Executar a aplicação com o MySQL do estudante.
 
-## 27/11 — Frontend
-- [ ] Criar telas de pagadores, unidades e pagamentos.
-- [ ] Implementar formulários, tabelas, exclusão por código e mensagens.
-- [ ] Permitir download e visualização do PDF.
-- [ ] Conferir ordenação e colunas da listagem.
+## 27/11 — Frontend (feito e aprovado em 29/11)
+- [x] Criar telas de pagadores, unidades e pagamentos.
+- [x] Implementar formulários, tabelas, exclusão por código e mensagens.
+- [x] Permitir download e visualização do PDF.
+- [x] Conferir ordenação e colunas da listagem.
+- [x] Testar a interface no Microsoft Edge (instância temporária do MySQL 8.4.9; roteiro não versionado).
 
 ## 28/11 — Validação e entrega
 - [ ] Validar RF1–RF5, RNF01–RNF06 e RN01–RN04.

@@ -44,7 +44,7 @@ Sem ORM. Execução local. Nenhum serviço externo é necessário.
 |---|---|
 | Banco de dados | Implementado em `database/` e testado no MySQL 8.4.9 pelo cliente `mysql`. Aprovado na revisão; validação no Workbench pendente |
 | Backend | Implementado, revisado e testado em instância temporária do MySQL 8.4.9 |
-| Interface web | Não implementada |
+| Interface web | Implementada em `public/` e testada no Microsoft Edge (roteiro não versionado, ver [testes](tests/README.md)). Aprovada na revisão |
 
 ## Como executar
 
@@ -57,6 +57,8 @@ Requisitos: MySQL 8.4 e Node.js 24 (testado com 24.19.0 e npm 11.17.0).
 
 Se a conexão com o MySQL cair, a aplicação mostra `Conexão com o MySQL perdida` e encerra; inicie-a novamente.
 
+Se a porta 3000 já estiver em uso (era o caso no computador de desenvolvimento em 29/11/2026), não é preciso encerrar o outro processo: defina `PORT=3001` no `.env`, inicie a aplicação e abra `http://127.0.0.1:3001`.
+
 ### Usuário restrito (opcional)
 
 Em vez do `root`, crie no MySQL um usuário que só consulta e executa as procedures (Aula 10 e p. 274). Troque a senha:
@@ -65,6 +67,15 @@ Em vez do `root`, crie no MySQL um usuário que só consulta e executa as proced
 CREATE USER 'm3app'@'localhost' IDENTIFIED BY 'sua_senha';
 GRANT SELECT, EXECUTE ON trabalho_m3.* TO 'm3app'@'localhost';
 ```
+
+## Como usar
+
+Abra `http://127.0.0.1:3000` no navegador.
+
+- **Pagadores** e **Unidades:** cadastro, listagem e exclusão pelo código (número, no caso da unidade).
+- **Pagamentos:** cadastro com comprovante PDF, listagem ordenada por ano e mês, com visualizar e baixar, consulta do comprovante pelo código do pagamento e exclusão. A data de registro é preenchida pelo banco.
+
+Cada exclusão pede confirmação. Pagador ou unidade com pagamentos não pode ser excluído: exclua antes os pagamentos.
 
 ## Rotas
 

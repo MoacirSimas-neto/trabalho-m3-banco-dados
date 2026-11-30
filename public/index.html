@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pagamentos de Condomínio — Trabalho M3</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Pagamentos de Condomínio</h1>
+    <p>Trabalho M3 — Banco de Dados</p>
+    <nav aria-label="Seções">
+      <button type="button" data-secao="pagadores">Pagadores</button>
+      <button type="button" data-secao="unidades">Unidades</button>
+      <button type="button" data-secao="pagamentos">Pagamentos</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="pagadores">
+      <h2>Pagadores</h2>
+      <p id="mensagem-pagadores" class="mensagem" role="status"></p>
+
+      <form id="cadastrar-pagador">
+        <h3>Cadastrar pagador</h3>
+        <label>Nome completo <input name="nome_completo" maxlength="150" required></label>
+        <label>E-mail <input name="email" type="email" maxlength="100" required></label>
+        <label>Documento de identificação <input name="documento" maxlength="20" required></label>
+        <label>Telefone <input name="telefone" type="tel" maxlength="20" required></label>
+        <button type="submit">Cadastrar</button>
+      </form>
+
+      <h3>Pagadores cadastrados</h3>
+      <div class="tabela">
+        <table>
+          <thead>
+            <tr><th>Código</th><th>Nome completo</th><th>E-mail</th><th>Documento</th><th>Telefone</th></tr>
+          </thead>
+          <tbody id="lista-pagadores"></tbody>
+        </table>
+      </div>
+
+      <form id="excluir-pagador">
+        <h3>Excluir pagador</h3>
+        <label>Código do pagador <input name="codigo" type="number" min="1" step="1" required></label>
+        <button type="submit" class="excluir">Excluir</button>
+      </form>
+    </section>
+
+    <section id="unidades" hidden>
+      <h2>Unidades</h2>
+      <p id="mensagem-unidades" class="mensagem" role="status"></p>
+
+      <form id="cadastrar-unidade">
+        <h3>Cadastrar unidade</h3>
+        <label>Número identificador <input name="numero" maxlength="10" required></label>
+        <label>Localização <input name="localizacao" maxlength="100" required></label>
+        <button type="submit">Cadastrar</button>
+      </form>
+
+      <h3>Unidades cadastradas</h3>
+      <div class="tabela">
+        <table>
+          <thead>
+            <tr><th>Número</th><th>Localização</th></tr>
+          </thead>
+          <tbody id="lista-unidades"></tbody>
+        </table>
+      </div>
+
+      <form id="excluir-unidade">
+        <h3>Excluir unidade</h3>
+        <label>Número da unidade <input name="codigo" maxlength="10" required></label>
+        <button type="submit" class="excluir">Excluir</button>
+      </form>
+    </section>
+
+    <section id="pagamentos" hidden>
+      <h2>Pagamentos</h2>
+      <p id="mensagem-pagamentos" class="mensagem" role="status"></p>
+
+      <form id="cadastrar-pagamento">
+        <h3>Cadastrar pagamento</h3>
+        <label>Pagador <select id="opcoes-pagador" name="id_pagador" required></select></label>
+        <label>Unidade <select id="opcoes-unidade" name="id_unidade" required></select></label>
+        <label>Data do pagamento <input name="data_pagamento" type="date" min="1000-01-01" max="9999-12-31" required></label>
+        <label>Ano de referência <input name="ano_referencia" type="number" min="1" max="2147483647" step="1" required></label>
+        <label>Mês de referência <input name="mes_referencia" type="number" min="1" max="12" step="1" required></label>
+        <label>Comprovante (PDF) <input name="comprovante" type="file" accept="application/pdf,.pdf" required></label>
+        <button type="submit">Cadastrar</button>
+      </form>
+
+      <h3>Pagamentos cadastrados</h3>
+      <p class="nota">Ordenados por ano e mês de referência.</p>
+      <div class="tabela">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th><th>Pagador</th><th>Unidade</th><th>Data do pagamento</th>
+              <th>Comprovante</th><th>Ano</th><th>Mês</th><th>Data de registro</th>
+            </tr>
+          </thead>
+          <tbody id="lista-pagamentos"></tbody>
+        </table>
+      </div>
+
+      <form id="consultar-comprovante">
+        <h3>Consultar comprovante pelo código do pagamento</h3>
+        <label>Código do pagamento <input name="codigo" type="number" min="1" step="1" required></label>
+        <button type="submit">Consultar</button>
+        <p id="resultado-comprovante" class="resultado" hidden>
+          <a id="ver-comprovante" target="_blank">Visualizar PDF</a>
+          <a id="baixar-comprovante">Baixar PDF</a>
+        </p>
+      </form>
+
+      <form id="excluir-pagamento">
+        <h3>Excluir pagamento</h3>
+        <label>Código do pagamento <input name="codigo" type="number" min="1" step="1" required></label>
+        <button type="submit" class="excluir">Excluir</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

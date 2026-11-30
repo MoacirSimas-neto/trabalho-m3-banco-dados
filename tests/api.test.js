@@ -128,6 +128,15 @@ async function meusPagamentos() {
   return json.filter((p) => p.id_unidade === unidade);
 }
 
+test('interface web é servida pela aplicação', async () => {
+  for (const [rota, tipo] of [['/', 'text/html'], ['/style.css', 'text/css'],
+    ['/script.js', 'javascript']]) {
+    const r = await pedir('GET', rota);
+    assert.equal(r.status, 200, rota);
+    assert.ok(r.headers.get('content-type').includes(tipo), rota);
+  }
+});
+
 test('listagens iniciais respondem 200', async () => {
   for (const rota of ['/pagadores', '/unidades', '/pagamentos']) {
     const r = await pedir('GET', rota);

@@ -22,6 +22,9 @@ app.use((req, res, next) => {
   next();
 });
 
+// Interface web (public/): HTML, CSS e JavaScript servidos pela própria aplicação.
+app.use(express.static(`${__dirname}/public`));
+
 app.use(express.json());
 
 // ---------- Validações ----------
