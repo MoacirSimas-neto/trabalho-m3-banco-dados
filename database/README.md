@@ -22,7 +22,17 @@ Se `schema.sql` retornar o erro `1007` (`database exists`), **interrompa a execu
 
 ## MySQL Workbench
 
-Abra cada arquivo (**File > Open SQL Script**) e execute o script inteiro (ícone do raio), na ordem acima, mantendo a opção de parar no primeiro erro ativada. Se você a desativou para rodar `validar.sql`, reative depois. **Validação no Workbench pendente.**
+Abra cada arquivo (**File > Open SQL Script**) e execute o script inteiro, não só o comando sob o cursor, na ordem acima, parando no primeiro erro.
+
+No **MySQL Workbench 26.7**, `procedures.sql` falha com o erro `1064`: o programa envia o delimitador `$$` ao servidor. Execute `workbench.sql` **no lugar dos passos 2 e 3**. Ele cria as mesmas seis procedures e o mesmo trigger, sem `DELIMITER` e sem `BEGIN`/`END`. Não execute os dois caminhos no mesmo banco.
+
+Situação em 30/11/2026: `schema.sql` e `workbench.sql` executados no Workbench 26.7. `procedures.sql` falhou nele; `triggers.sql`, `inserts.sql`, `consultas.sql` e `validar.sql` não foram validados no Workbench.
+
+O banco local já contém os dados de exemplo, cadastrados pela aplicação (ver [testes](../tests/README.md)).
+
+A consulta do comprovante em `consultas.sql` usa o código 1 como exemplo. Os códigos são gerados automaticamente: troque-o por um código existente, obtido na listagem de pagamentos. No banco local, o código 1 não existe.
+
+`inserts.sql` supõe que os pagadores recebam os códigos 1, 2 e 3. Não o execute em um banco que já teve pagadores, mesmo excluídos.
 
 ## Linha de comando
 
@@ -66,4 +76,4 @@ Como foi construído:
 
 Não edite esse trecho: qualquer mudança desloca as posições. O arquivo depende de quebras de linha LF e dos espaços no fim das linhas da `xref` (ver `.gitattributes`).
 
-Um PDF binário de 103.265 bytes foi testado direto na procedure (ver [testes](../tests/README.md)). O envio de PDF pela aplicação será validado na integração com Node.js (Aula 16, p. 317).
+Um PDF binário de 103.265 bytes foi testado direto na procedure (ver [testes](../tests/README.md)). O envio de PDF pela aplicação (Aula 16, p. 317) é coberto por `npm test`.

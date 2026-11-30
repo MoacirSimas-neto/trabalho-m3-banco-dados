@@ -27,11 +27,12 @@ Trabalho M3 de Banco de Dados. Leia README.md, docs/REQUISITOS.md, docs/REFERENC
 
 ## Estado atual
 - Fundação concluída.
-- Banco de dados implementado em `database/`, testado em instância temporária do MySQL 8.4.9 e aprovado na revisão do usuário. Validação no MySQL Workbench pendente.
+- Banco de dados implementado em `database/` e aprovado na revisão do usuário. Instalado no MySQL 8.4.9 local com `schema.sql` e `workbench.sql` (variante para o Workbench 26.7, mesma lógica de `procedures.sql` e `triggers.sql`; manter as duas versões iguais).
 - Preservar a estrutura atual das tabelas, procedures, trigger e consultas. Validações adicionais de entrada ficam no backend.
 - Backend implementado (`server.js`, `database.js`) com Express, Multer e `mysql2`, testado em instância temporária e aprovado na revisão do código.
 - Interface web implementada em `public/` (HTML, CSS, JavaScript, Fetch), servida com `express.static`, aprovada na revisão do usuário. Roteiro do teste de navegador não versionado (ver `tests/README.md`).
-- Etapa 05 não iniciada: aguardar autorização.
+- Etapa 05 aprovada em 30/11/2026: configuração local e validação no MySQL definitivo e no Edge. Requisitos validados e roteiro de demonstração em `tests/README.md`. O banco local tem dados de exemplo: preservar.
+- Aplicação local: usuário `m3_app` (somente `SELECT` e `EXECUTE`), `.env` não versionado.
 - Se a porta 3000 estiver ocupada, usar `PORT=3001` no `.env`; não encerrar processos de outros projetos.
 - Recursos fora dos slides e sua situação: ver `docs/REFERENCIAS.md`.
 - Não alterar a autenticação do serviço MySQL local nem modificar bancos existentes.

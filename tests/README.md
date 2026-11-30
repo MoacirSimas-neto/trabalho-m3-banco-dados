@@ -126,8 +126,62 @@ As capturas de tela foram conferidas visualmente, inclusive o PDF aberto pelo le
 
 Conferência manual sugerida: seguir "Como usar" no [README](../README.md) e comparar cada ação com a tabela acima.
 
+## MySQL local e Workbench — executado em 30/11/2026
+
+**Ensaio** (instância temporária 8.4.9, cliente `mysql`): `schema.sql`, `workbench.sql`, `inserts.sql` e `consultas.sql` sem erro; `validar.sql` com 7 `OK`, 0 `FALHOU` e os oito erros esperados; `npm test` 14/14. O texto de `workbench.sql` é igual ao de `procedures.sql` e `triggers.sql` quando se ignoram comentários, espaços, `;`, `USE`, `DELIMITER` e `BEGIN`/`END`.
+
+**MySQL definitivo** (serviço local 8.4.9, banco `trabalho_m3`, rotinas criadas pelo Workbench 26.7, usuário `m3_app`):
+
+| Verificação | Resultado |
+|---|---|
+| Permissões do `m3_app` | `USAGE` e `SELECT, EXECUTE` em `trabalho_m3` |
+| Procedures visíveis | 6 |
+| `npm test` | 14 testes, 14 aprovados |
+| Roteiro no Edge sem janela, porta 3001 | 38 verificações, 38 aprovadas |
+| Registros após os testes | Nenhum (os códigos automáticos avançaram) |
+
+O roteiro cobriu: campo obrigatório e e-mail inválido; cadastro, listagem e exclusão das três entidades; texto com HTML exibido como texto; unidade duplicada; arquivo que não é PDF e PDF acima do limite; oito colunas, nome do pagador e ordem por ano e mês; visualizar e baixar pela lista e pelo código (SHA-256 igual); códigos inexistentes; exclusão bloqueada por vínculo; confirmação cancelada; layout em 1366 e 1920 pixels; mensagem com o servidor parado (segunda instância na porta 3002); nenhum erro de JavaScript. É um roteiro novo, também temporário e não versionado, com a mesma limitação de reprodução.
+
+## Validação final com dados de exemplo — 30/11/2026
+
+Etapa 05 aprovada pelo estudante em 30/11/2026.
+
+Tabelas, procedures, trigger e `GRANT` conferidos no Workbench pelo estudante. Verificado com o `.env` local:
+
+| Verificação | Resultado |
+|---|---|
+| `SHOW GRANTS` do `m3_app` | `USAGE` e `SELECT, EXECUTE` em `trabalho_m3` |
+| `INSERT`, `UPDATE` e `DELETE` diretos (com `WHERE 1=0`) | Erro 1142 nos três |
+| Colunas, tipos, PK, FK e `CHECK` | Iguais a `schema.sql` |
+| Parâmetros das seis procedures | Iguais a `procedures.sql` |
+| Dados de exemplo (mesmos de `inserts.sql`) | 4 pagadores, 4 unidades e 4 pagamentos, cadastrados pelas rotas (`CALL`) com os códigos gerados pelo banco |
+| `SELECT` de `consultas.sql`, pelo `mysql2` | 4, 4 e 4 linhas; ordem 2025/12, 2026/01, 2026/02, 2026/03. A consulta por código 1 não retorna linha neste banco |
+| PDF dos quatro pagamentos | SHA-256 igual ao do PDF de `inserts.sql` |
+| `npm test` | 14 testes, 14 aprovados |
+| Roteiro no Edge sem janela | 39 verificações, 39 aprovadas (as 38 anteriores e a abertura do PDF em nova aba, conferida visualmente) |
+| Dados antes e depois dos testes | Mesma impressão SHA-256 das listagens e dos comprovantes |
+
+Na primeira tentativa de carga, um erro no script auxiliar gravou 4 pagadores e 4 unidades com parênteses e aspas no texto. Foram excluídos pelas rotas antes da carga correta, com as tabelas sem outros registros.
+
+## Validação dos requisitos
+
+| Requisito | Como demonstrar | Resultado |
+|---|---|---|
+| RF1, RN01, RN04 | Aba **Pagamentos**: cadastrar com PDF, ver a lista, excluir pelo código | OK |
+| RF2, RN02, RN04 | Aba **Pagadores**: cadastrar, listar, excluir pelo código | OK |
+| RF3, RN03, RN04 | Aba **Unidades**: cadastrar, listar, excluir pelo número | OK |
+| RF4 | **Consultar comprovante** com um código existente (gerado automaticamente; ver a lista); **Visualizar PDF** e **Baixar PDF** | OK |
+| RF5 | Lista de pagamentos: oito colunas, nome do pagador, ordem por ano e mês (2025/12 antes de 2026/01) | OK |
+| RNF01 | MySQL 8.4.9 | OK |
+| RNF02 | Telas web para RF1 a RF5 | OK |
+| RNF03 | Node.js com Express | OK |
+| RNF04 | `package.json`: somente `express`, `multer` e `mysql2`; SQL direto em `server.js` | OK |
+| RNF05 | `server.js` insere e exclui só com `CALL`; `m3_app` recebe erro 1142 em escrita direta | OK |
+| RNF06 | A procedure não recebe `data_registro`; a coluna aparece preenchida | OK |
+
+Para demonstrar o bloqueio por chave estrangeira, tente excluir o pagador de um pagamento. O pagador "Diego Sem Pagamento" pode ser excluído.
+
 ## Pendente
 
-- [ ] Executar no MySQL Workbench (os testes acima usaram instância temporária e cliente `mysql`).
-- [ ] Executar a aplicação com o MySQL do estudante.
+- [ ] Executar `inserts.sql`, `consultas.sql` e `validar.sql` no Workbench (opcional; `inserts.sql` e `validar.sql` exigem banco novo).
 - [ ] Conferir a interface manualmente e em outro navegador.

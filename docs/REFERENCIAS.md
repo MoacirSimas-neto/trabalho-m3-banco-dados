@@ -52,6 +52,12 @@ Instaladas na Etapa 03: `express` 5.3.0, `multer` 2.5.0 e `mysql2` 3.24.6.
 | Formato de e-mail por expressão regular | Recusar e-mail sem `nome@dominio.algo` | Solicitado pelo usuário em 29/11/2026 |
 | `node:net` nos testes | Intermediário local que derruba a conexão de propósito | Aprovado em 29/11/2026 |
 
+| Recurso da configuração local | Motivo | Situação |
+|---|---|---|
+| Procedures e trigger sem `DELIMITER` e sem `BEGIN`/`END` (`database/workbench.sql`) | O Workbench 26.7 envia `$$` ao servidor (erro 1064). Cada rotina tem um único comando; a Aula 14 mostra um trigger sem `BEGIN`/`END` | Autorizado em 30/11/2026; scripts originais mantidos |
+| `ALTER USER ... IDENTIFIED BY` | Definir a senha do usuário `m3_app`, já existente | 30/11/2026, dentro da autonomia técnica concedida pelo usuário; uso único, não versionado |
+| `SHOW GRANTS`, `SHOW PROCEDURE STATUS WHERE`, `SHOW TRIGGERS FROM` | Conferência da configuração | 30/11/2026, idem; uso único |
+
 ## Backend e Aula 16
 
 | Conteúdo dos slides | Página | Uso no projeto |
@@ -121,8 +127,8 @@ Opções do cliente (`--force`, `--binary-as-hex`) são de ferramenta de teste, 
 | RNF02 interface | `public/` | — | — | Interface web | Tela OK no Edge |
 | RNF03 Node.js | `server.js`, `database.js` | Conexão Node.js (com `mysql2`) | 16, p. 315 | Concluído no backend | API OK |
 | RNF04 sem ORM | `server.js`, scripts SQL | SQL direto | 16, p. 315 | Atendido | Inspeção |
-| RNF05 procedures | `procedures.sql`, `inserts.sql`, `server.js` | Procedures e CALL | 13, p. 264–269 | Concluído | Log do MySQL e usuário sem INSERT/DELETE |
-| RNF06 trigger | `triggers.sql` | Trigger BEFORE INSERT | 14, p. 292 | Concluído | OK |
+| RNF05 procedures | `procedures.sql` ou `workbench.sql`, `inserts.sql`, `server.js` | Procedures e CALL | 13, p. 264–269 | Concluído | Log do MySQL e usuário sem INSERT/DELETE |
+| RNF06 trigger | `triggers.sql` ou `workbench.sql` | Trigger BEFORE INSERT | 14, p. 292 | Concluído | OK |
 | RN01 dados do pagamento | `schema.sql` | Modelo ER, DDL, BLOB | 2, p. 38–55; 3, p. 101 | Concluído | OK |
 | RN02 dados do pagador | `schema.sql` | DDL | 3, p. 94 | Concluído | OK |
 | RN03 dados da unidade | `schema.sql` | DDL | 3, p. 94 | Concluído | OK |

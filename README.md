@@ -42,15 +42,15 @@ Sem ORM. Execução local. Nenhum serviço externo é necessário.
 
 | Parte | Situação |
 |---|---|
-| Banco de dados | Implementado em `database/` e testado no MySQL 8.4.9 pelo cliente `mysql`. Aprovado na revisão; validação no Workbench pendente |
-| Backend | Implementado, revisado e testado em instância temporária do MySQL 8.4.9 |
+| Banco de dados | Implementado em `database/`, aprovado na revisão e instalado no MySQL 8.4.9 local pelo Workbench 26.7 (`schema.sql` e `workbench.sql`) |
+| Backend | Implementado, revisado e testado no MySQL local (30/11/2026) |
 | Interface web | Implementada em `public/` e testada no Microsoft Edge (roteiro não versionado, ver [testes](tests/README.md)). Aprovada na revisão |
 
 ## Como executar
 
 Requisitos: MySQL 8.4 e Node.js 24 (testado com 24.19.0 e npm 11.17.0).
 
-1. Crie o banco seguindo [database/README.md](database/README.md). Leia o aviso sobre banco já existente.
+1. Crie o banco seguindo [database/README.md](database/README.md) (no Workbench 26.7, use `workbench.sql`). Leia o aviso sobre banco já existente.
 2. Instale as dependências: `npm install`.
 3. Copie `.env.example` para `.env` e preencha `DB_USER` e `DB_PASSWORD`. Se a senha tiver `#`, coloque-a entre aspas. O `.env` não é versionado.
 4. Inicie: `npm start`. A aplicação atende somente em `http://127.0.0.1:3000`. Ela está pronta quando aparecer `Conexão com o MySQL estabelecida.`
@@ -68,6 +68,8 @@ CREATE USER 'm3app'@'localhost' IDENTIFIED BY 'sua_senha';
 GRANT SELECT, EXECUTE ON trabalho_m3.* TO 'm3app'@'localhost';
 ```
 
+No computador de desenvolvimento, o usuário é `m3_app` e o `.env` já está configurado com `PORT=3001`: basta `npm start` e abrir `http://127.0.0.1:3001`. O banco local já tem dados fictícios de exemplo. O roteiro para demonstrar cada requisito está em [tests/README.md](tests/README.md), seção "Validação dos requisitos".
+
 ## Como usar
 
 Abra `http://127.0.0.1:3000` no navegador.
@@ -76,6 +78,29 @@ Abra `http://127.0.0.1:3000` no navegador.
 - **Pagamentos:** cadastro com comprovante PDF, listagem ordenada por ano e mês, com visualizar e baixar, consulta do comprovante pelo código do pagamento e exclusão. A data de registro é preenchida pelo banco.
 
 Cada exclusão pede confirmação. Pagador ou unidade com pagamentos não pode ser excluído: exclua antes os pagamentos.
+
+### Consulta do comprovante (RF4)
+
+Os códigos são gerados automaticamente e não começam necessariamente em 1. **Use um código que exista**, conferido na coluna "Código" da lista de pagamentos. No banco local, em 30/11/2026, os pagamentos de exemplo tinham os códigos 9 a 12. A consulta de exemplo de `database/consultas.sql` usa o código 1: troque-o antes de executar.
+
+## Iniciar na apresentação
+
+No computador de desenvolvimento, em um PowerShell:
+
+1. Confira o MySQL: `Get-Service MySQL84` deve mostrar `Running`. Se estiver parado, inicie-o pelo aplicativo **Serviços** do Windows (exige administrador).
+2. Entre na pasta: `cd "C:\TRAB M3\trabalho-m3-banco-dados"`
+3. Inicie: `npm.cmd start`
+4. Espere a mensagem `Conexão com o MySQL estabelecida.` e abra `http://127.0.0.1:3001`.
+5. Mantenha a janela aberta. Para encerrar, pressione `Ctrl+C`.
+
+| Problema | O que fazer |
+|---|---|
+| `EADDRINUSE` | A porta 3001 já está em uso, provavelmente pela própria aplicação. Abra o endereço; se não responder, feche a outra janela que a iniciou |
+| `ER_ACCESS_DENIED_ERROR` | Confira `DB_USER` e `DB_PASSWORD` no `.env` |
+| `ECONNREFUSED` | O MySQL não está em execução |
+| `Conexão com o MySQL perdida` | Confira o MySQL e execute `npm.cmd start` de novo |
+
+Não é preciso abrir o Workbench nem executar scripts. Não execute `inserts.sql` nem `npm test` durante a apresentação: o primeiro não serve para um banco já usado, e o segundo cria registros temporários e avança os códigos.
 
 ## Rotas
 
